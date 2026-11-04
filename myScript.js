@@ -23,37 +23,26 @@ snake_coord[0] = {
     x: 9*BOX,
     y: 10*BOX
 }
-snake_coord[1] = {
-    x: 8*BOX,
-    y: 10*BOX
-}
-snake_coord[2] = {
-    x: 8*BOX,
-    y: 11*BOX
-}
-snake_coord[3] = {
-    x: 8*BOX,
-    y: 12*BOX
-}
-snake_coord[4] = {
-    x: 7*BOX,
-    y: 12*BOX
-}
 
 let snakeX = snakeY = 0;
 let newHead;
 let dir = "";
+let score = 0;
 
 document.addEventListener("keypress", (e) => {
-    if(e.key === "w") dir = "up";
-    if(e.key ==="a") dir = "left";
-    if(e.key ==="s") dir = "down";
-    if(e.key ==="d") dir = "right";
+    if(e.key === "w" && dir != "down") dir = "up";
+    if(e.key === "s" && dir != "up") dir = "down";
+    if(e.key === "a" && dir != "right") dir = "left";
+    if(e.key === "d" && dir != "left") dir = "right";
 });
 
 function myGame(){
     ctx.drawImage(myBackground, 0, 0);
     ctx.drawImage(myFood, food_coord.x, food_coord.y);
+
+    ctx.fillStyle = "white";
+    ctx.font = "50px Arial";
+    ctx.fillText("Score: " + score, 6*BOX, 2*BOX);
 
     ctx.fillStyle = "rgba(109, 16, 216, 1)";
     for(let i = 0; i < snake_coord.length; i++){
@@ -68,7 +57,20 @@ function myGame(){
     if (dir === "up") snakeY -= BOX;
     if (dir === "down") snakeY += BOX;
 
-    snake_coord.pop();
+    if(snakeX === food_coord.x && snakeY === food_coord.y){
+        food_coord = {
+            x: BOX * (Math.floor(17 * Math.random()) + 1),
+            y: BOX * (Math.floor(15 * Math.random()) + 3)
+        }
+        score++;
+    } else {
+        snake_coord.pop();
+    }
+
+    if(snakeX < 1*BOX || snakeX > 17*BOX || snakeY > 17*BOX || snakeY < 3*BOX){
+        clearInterval(game);
+        console.log("Game Over!!!");
+    }
 
     newHead = {
         x: snakeX,
