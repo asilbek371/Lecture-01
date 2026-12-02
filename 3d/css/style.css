@@ -1,0 +1,24 @@
+#main_window {
+    width: 1200px;
+    height: 800px;
+    border: 2px skyblue solid;
+}
+
+#world {
+    width: inherit;
+    height: inherit;
+}
+
+#my_square{
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-color: blueviolet;
+}
+
+#my_square2{
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-color: rgb(89, 170, 65);
+}
