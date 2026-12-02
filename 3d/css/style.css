@@ -2,11 +2,13 @@
     width: 1200px;
     height: 800px;
     border: 2px skyblue solid;
+    perspective: 600px;
 }
 
 #world {
     width: inherit;
     height: inherit;
+    transform-style: preserve-3d;
 }
 
 #my_square{
@@ -21,4 +23,5 @@
     width: 200px;
     height: 200px;
     background-color: rgb(89, 170, 65);
+    transform: translate3d(40px, 50px, -10px);
 }
